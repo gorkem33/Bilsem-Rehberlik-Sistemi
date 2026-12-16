@@ -1,0 +1,5 @@
+araclar/servis-anahtari.json
+araclar/ogretmenler.csv
+*.xls
+build/
+.dart_tool/

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "130235117255",
+    "project_id": "bilreh",
+    "storage_bucket": "bilreh.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:130235117255:android:db88790b3d853bcfda18e2",
+        "android_client_info": {
+          "package_name": "com.example.bilsem_rehberlik"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC3OpmuG8MdMdMwIE5ZUU0ToVkWdnQcwdc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

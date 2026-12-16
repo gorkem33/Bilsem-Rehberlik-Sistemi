@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ben() {
+      return get(/databases/$(database)/documents/ogretmenler/$(request.auth.uid)).data;
+    }
+    function aktifOgretmen() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/ogretmenler/$(request.auth.uid))
+        && ben().aktif == true;
+    }
+
+    // Öğretmen yalnız kendi kaydını okur; yazma yalnız aktar.py (Admin SDK).
+    match /ogretmenler/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+    }
+    match /ogrenciler/{no} {
+      allow read: if aktifOgretmen();
+    }
+    match /formlar/{id} {
+      allow read: if aktifOgretmen();
+      allow create: if aktifOgretmen()
+        && request.resource.data.guncelleyen == request.auth.uid
+        && request.resource.data.tur in ['genel', 'alan', 'proje']
+        && (!('pdr' in request.resource.data) || ben().rol == 'pdr');
+      allow update: if aktifOgretmen()
+        && request.resource.data.guncelleyen == request.auth.uid
+        && request.resource.data.tur == resource.data.tur
+        && (ben().rol == 'pdr'
+            || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['pdr']));
+      // Silme kapalı.
+    }
+  }
+}
